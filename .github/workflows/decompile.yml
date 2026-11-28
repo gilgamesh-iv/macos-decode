@@ -1,0 +1,18 @@
+name: decompile
+on: [workflow_dispatch, push]
+jobs:
+  run:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decompile AppleScript
+        run: |
+          osadecompile main.scpt > main.applescript.txt 2>decompile_err.txt || true
+          cat main.applescript.txt || true
+          cat decompile_err.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decompiled
+          path: |
+            main.applescript.txt
+            decompile_err.txt

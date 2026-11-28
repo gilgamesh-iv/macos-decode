@@ -2,7 +2,7 @@ name: decompile
 on: [workflow_dispatch, push]
 jobs:
   run:
-    runs-on: macos-14
+    runs-on: macos-16
     steps:
       - uses: actions/checkout@v4
       - name: Decompile AppleScript
